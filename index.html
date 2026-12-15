@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GramClone — Cloud Photo & Video Feed</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo">GramClone</div>
+      <input type="text" id="searchInput" class="search-box" placeholder="Search users or captions..." oninput="renderFeed()" />
+      <div class="nav-actions">
+        <button class="icon-btn primary" id="createBtn" onclick="handleCreateClick()">+ Create</button>
+        <button class="icon-btn" id="authBtn" onclick="handleAuthClick()">Log In</button>
+        <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="userBanner" class="user-banner"></div>
+    <section class="stories-bar" id="storiesBar"></section>
+    <section class="feed" id="feed">
+      <p style="text-align:center;color:var(--muted);">Loading live feed...</p>
+    </section>
+  </main>
+
+  <!-- LOGIN / SIGNUP MODAL -->
+  <div class="modal-backdrop" id="authModal" onclick="closeModalOnBackdrop(event, 'authModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="authTitle">Log In to GramClone</h3>
+        <button class="close-btn" onclick="closeAuthModal()">×</button>
+      </div>
+      <form class="modal-body" onsubmit="submitAuth(event)">
+        <div class="type-toggle">
+          <button type="button" id="modeLoginBtn" class="active" onclick="setAuthMode('login')">Log In</button>
+          <button type="button" id="modeSignupBtn" onclick="setAuthMode('signup')">Sign Up</button>
+        </div>
+
+        <input type="text" id="authUsername" placeholder="Choose a username (e.g. misbah_dev)" style="display:none;" />
+        <input type="email" id="authEmail" placeholder="Email address" required />
+        <input type="password" id="authPassword" placeholder="Password (min 6 characters)" minlength="6" required />
+        <div id="authError" class="error-text"></div>
+        <button type="submit" class="submit-btn" id="authSubmitBtn">Log In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CREATE POST / STORY MODAL -->
+  <div class="modal-backdrop" id="uploadModal" onclick="closeModalOnBackdrop(event, 'uploadModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Create New</h3>
+        <button class="close-btn" onclick="closeUploadModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="type-toggle">
+          <button type="button" id="typePostBtn" class="active" onclick="setUploadType('post')">Feed Post</button>
+          <button type="button" id="typeStoryBtn" onclick="setUploadType('story')">24h Story</button>
+        </div>
+
+        <label class="file-drop" for="mediaInput">
+          <span id="fileLabel">Click to choose a Photo or Short Video</span>
+          <input type="file" id="mediaInput" accept="image/*,video/*" onchange="previewSelectedMedia(event)" hidden />
+        </label>
+
+        <div id="mediaPreview" class="media-preview"></div>
+
+        <textarea id="captionInput" placeholder="Write a caption..."></textarea>
+        <div id="uploadStatus" class="status-text"></div>
+        <button class="submit-btn" id="publishBtn" onclick="publishItem()">Share to Cloud</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY VIEWER MODAL -->
+  <div class="modal-backdrop" id="storyViewer" onclick="closeModalOnBackdrop(event, 'storyViewer')">
+    <div class="story-card">
+      <div class="story-progress"><div class="story-progress-fill" id="storyProgressFill"></div></div>
+      <div class="story-top">
+        <span id="storyViewerUser">@user</span>
+        <button class="close-btn light" onclick="closeStoryViewer()">×</button>
+      </div>
+      <div id="storyViewerMedia" class="story-media-box"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
